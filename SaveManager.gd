@@ -10,7 +10,7 @@ func save_game(data: Dictionary) -> void:
 		return
 	var string_data: String = JSON.stringify(data)
 	save_file.store_line(string_data)
-	save_file.colse()
+	save_file.close()
 
 
 func load_game() -> Dictionary:

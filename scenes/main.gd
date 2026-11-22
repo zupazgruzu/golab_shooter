@@ -10,13 +10,14 @@ var score : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var dict: Dictionary = SaveManager.load_game()
-	player_name = dict["player_name"]
-	score = dict["score"]
 	$GameOver/Button.pressed.connect(new_game)
 	new_game()
 
 func new_game():
+	var dict: Dictionary = SaveManager.load_game()
+	player_name = dict["player_name"]
+	score = dict["score"]
+	$Hud/HighScoreLabel.text = "High Score: " + str(score)
 	lives = 3
 	wave = 1
 	difficulty = 10

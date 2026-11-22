@@ -25,9 +25,8 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -56.0
-offset_top = 2.0
 offset_right = 56.0
-offset_bottom = 44.0
+offset_bottom = 42.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
 text = "Wave: 1"
@@ -46,3 +45,14 @@ theme_override_font_sizes/font_size = 30
 text = "X 10"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="." unique_id=220416684]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -43.5
+offset_top = 30.0
+offset_right = 43.5
+offset_bottom = 53.0
+grow_horizontal = 2
+text = "High Score:"
