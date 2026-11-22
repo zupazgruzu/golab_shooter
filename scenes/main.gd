@@ -5,9 +5,14 @@ var difficulty : float
 const DIFF_MULTIPLIER : float = 1.2
 var max_enemies : int
 var lives : int
+var player_name : String
+var score : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var dict: Dictionary = SaveManager.load_game()
+	player_name = dict["player_name"]
+	score = dict["score"]
 	$GameOver/Button.pressed.connect(new_game)
 	new_game()
 
@@ -47,6 +52,8 @@ func _on_enemy_spawner_hit_p() -> void:
 	$Hud/LivesLabel.text = "X " + str(lives)
 	get_tree().paused = true
 	if lives <= 0:
+		score = wave - 1
+		SaveManager.save_game({"player_name": player_name, "score": score})
 		$GameOver/WavesSurvivedLabel.text = "WAVES SURVIVED: " + str(wave - 1)
 		$GameOver.show()
 	else:
