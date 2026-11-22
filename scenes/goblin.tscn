@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://crkbvxbg3rwo3"]
+
+[ext_resource type="Script" uid="uid://b74sp4ups644x" path="res://scenes/goblin.gd" id="1_exsy4"]
+[ext_resource type="Texture2D" uid="uid://d2twd55i6wjbv" path="res://enemies/dead rat.png" id="2_g1p1y"]
+[ext_resource type="Texture2D" uid="uid://bot4nitv1e0r2" path="res://enemies/enemy spritesheet.png" id="7_vho8j"]
+[ext_resource type="AudioStream" uid="uid://efs58u7wd8x5" path="res://audio/bhue.wav" id="11_8rfs3"]
+[ext_resource type="AudioStream" uid="uid://d1dhy0gjitdau" path="res://audio/POP.wav" id="12_ks8t0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1p1y"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkl8q"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyaat"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u21pb"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2t3q"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osho7"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exsy4"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nadka"]
+atlas = ExtResource("7_vho8j")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4kw8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g1p1y")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1p1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkl8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyaat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u21pb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2t3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osho7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exsy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nadka")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdfq5"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbm4p"]
+size = Vector2(10, 5)
+
+[node name="Goblin" type="CharacterBody2D" unique_id=742973314]
+scale = Vector2(3, 3)
+collision_layer = 4
+script = ExtResource("1_exsy4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1610059134]
+sprite_frames = SubResource("SpriteFrames_g4kw8")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23893027]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_pdfq5")
+
+[node name="EnemyDeathSound" type="AudioStreamPlayer" parent="." unique_id=1150479669]
+stream = ExtResource("11_8rfs3")
+
+[node name="ItemDropSound" type="AudioStreamPlayer" parent="." unique_id=1338466670]
+stream = ExtResource("12_ks8t0")
+
+[node name="EntranceTimer" type="Timer" parent="." unique_id=1074858562]
+one_shot = true
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1823321702]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2044919284]
+position = Vector2(2.3841858e-07, 2.5)
+shape = SubResource("RectangleShape2D_mbm4p")
+
+[connection signal="timeout" from="EntranceTimer" to="." method="_on_entrance_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

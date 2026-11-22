@@ -1,0 +1,19 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported builds and credentials
+builds/
+export/
+export_presets.cfg
+
+# Imported translations (generated automatically from CSVs)
+*.translation
+
+# Mono / C# specific (safe to keep even if using only GDScript)
+.mono/
+data_*/
+mono_crash.*.json
+*.csproj
+*.sln
+.vs/

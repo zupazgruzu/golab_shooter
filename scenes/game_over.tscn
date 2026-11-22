@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dije2tyqi07f8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4kw8"]
+bg_color = Color(0.22206768, 0.17633915, 0.69595236, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdfq5"]
+bg_color = Color(0.27353555, 0.5978342, 0.2629552, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lyr24"]
+bg_color = Color(0.10909391, 0.35388002, 0.24890709, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mbm4p"]
+bg_color = Color(0.23843077, 0.5221752, 0.22143608, 1)
+
+[node name="GameOver" type="CanvasLayer" unique_id=529884622]
+process_mode = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1780534295]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4kw8")
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=35749359]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = -82.0
+offset_right = 86.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WavesSurvivedLabel" type="Label" parent="." unique_id=1865447663]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -21.0
+offset_right = 142.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "WAVES SURVIVED: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=931017145]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 28.0
+offset_right = 125.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_pdfq5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lyr24")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mbm4p")
+text = "PLAY AGAIN"

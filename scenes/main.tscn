@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cw5eekjepuohr"]
+
+[ext_resource type="Script" uid="uid://flcapsedlh6n" path="res://scenes/main.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cxy6drdknt6lq" path="res://scenes/player.tscn" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://burchbr34dqml" path="res://scenes/enemy_spawner.tscn" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://ceyvbe2ik4m82" path="res://scenes/world.tscn" id="4_85g3d"]
+[ext_resource type="Script" uid="uid://c3tehifd1k3ih" path="res://scenes/bullet_manager.gd" id="4_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://cuccouojmnas" path="res://scenes/hud.tscn" id="5_choun"]
+[ext_resource type="AudioStream" uid="uid://csym3wv61sa17" path="res://audio/kuh.wav" id="5_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://chs44umm6vmo4" path="res://audio/YAAAY.wav" id="6_choun"]
+[ext_resource type="PackedScene" uid="uid://dije2tyqi07f8" path="res://scenes/game_over.tscn" id="6_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://dhgur2vfkqgyr" path="res://audio/auuaa.wav" id="7_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://dprv6qssmt2tq" path="res://audio/prrr.wav" id="8_eb6dy"]
+
+[node name="Main" type="Node" unique_id=2044926816]
+script = ExtResource("1_tefeu")
+
+[node name="EnemySpawner" parent="." unique_id=492121865 instance=ExtResource("3_tipki")]
+
+[node name="World" parent="." unique_id=803353767 instance=ExtResource("4_85g3d")]
+
+[node name="BulletManager" type="Node2D" parent="." unique_id=297245745]
+script = ExtResource("4_ya4ey")
+
+[node name="Player" parent="." unique_id=1558439379 instance=ExtResource("2_o6xl0")]
+
+[node name="RestartTimer" type="Timer" parent="." unique_id=1052910321]
+process_mode = 2
+one_shot = true
+
+[node name="WaveOverTimer" type="Timer" parent="." unique_id=1764316563]
+process_mode = 2
+one_shot = true
+
+[node name="InterfaceButtonSound" type="AudioStreamPlayer" parent="." unique_id=1487950855]
+process_mode = 3
+stream = ExtResource("5_o6xl0")
+
+[node name="NewWaveSound" type="AudioStreamPlayer" parent="." unique_id=1961166210]
+process_mode = 3
+stream = ExtResource("6_choun")
+
+[node name="PlayerDamageSound" type="AudioStreamPlayer" parent="." unique_id=412637115]
+process_mode = 3
+stream = ExtResource("7_ya4ey")
+
+[node name="ItemPickupSound" type="AudioStreamPlayer" parent="." unique_id=2038745330]
+process_mode = 3
+stream = ExtResource("8_eb6dy")
+
+[node name="Hud" parent="." unique_id=1700739988 instance=ExtResource("5_choun")]
+offset = Vector2(0, 10)
+transform = Transform2D(1, 0, 0, 1, 0, 10)
+
+[node name="GameOver" parent="." unique_id=529884622 instance=ExtResource("6_ya4ey")]
+
+[node name="Audio" type="Node" parent="." unique_id=932903174]
+
+[connection signal="hit_p" from="EnemySpawner" to="." method="_on_enemy_spawner_hit_p"]
+[connection signal="pick" from="EnemySpawner" to="." method="_on_enemy_spawner_pick"]
+[connection signal="shoot" from="Player" to="BulletManager" method="_on_player_shoot"]
+[connection signal="timeout" from="RestartTimer" to="." method="_on_restart_timer_timeout"]
+[connection signal="timeout" from="WaveOverTimer" to="." method="_on_wave_over_timer_timeout"]

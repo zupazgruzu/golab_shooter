@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cuccouojmnas"]
+
+[ext_resource type="Texture2D" uid="uid://txysa54jrj7j" path="res://items/heart.png" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://d2twd55i6wjbv" path="res://enemies/dead rat.png" id="2_oo0fn"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1700739988]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=373300174]
+position = Vector2(50, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("1_oo0fn")
+
+[node name="LivesLabel" type="Label" parent="." unique_id=1531631069]
+offset_left = 78.0
+offset_top = 2.0
+offset_right = 122.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 30
+text = "X 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="." unique_id=1988051513]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "Wave: 1"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=143628644]
+position = Vector2(646, 14)
+scale = Vector2(4, 4)
+texture = ExtResource("2_oo0fn")
+
+[node name="EnemiesLabel" type="Label" parent="." unique_id=473674197]
+offset_left = 680.0
+offset_top = 2.0
+offset_right = 741.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 30
+text = "X 10"
+horizontal_alignment = 1
+vertical_alignment = 1

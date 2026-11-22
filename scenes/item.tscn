@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dl8poggk3gv0a"]
+
+[ext_resource type="Texture2D" uid="uid://cwodfdjir68jt" path="res://items/health_box.png" id="1_4gq7n"]
+[ext_resource type="Script" uid="uid://5mvysy7qmwfx" path="res://scenes/item.gd" id="1_s8enn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4kw8"]
+size = Vector2(36, 36)
+
+[node name="Item" type="Area2D" unique_id=1240405011]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_s8enn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=839306767]
+texture = ExtResource("1_4gq7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=200507849]
+shape = SubResource("RectangleShape2D_g4kw8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

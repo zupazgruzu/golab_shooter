@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dvjsmhets0nce"]
+
+[ext_resource type="Script" uid="uid://b843pbby4los5" path="res://karakan.gd" id="1_55trv"]
+[ext_resource type="Texture2D" uid="uid://3isktrtujrhi" path="res://enemies/enemy spritesheet.png" id="2_n1w73"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jsv1"]
+atlas = ExtResource("2_n1w73")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys77a"]
+atlas = ExtResource("2_n1w73")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ciemu"]
+atlas = ExtResource("2_n1w73")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clucm"]
+atlas = ExtResource("2_n1w73")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2qw0"]
+atlas = ExtResource("2_n1w73")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4kw8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jsv1")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys77a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ciemu")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clucm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2qw0")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r54kj"]
+size = Vector2(6, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdfq5"]
+size = Vector2(13, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbm4p"]
+size = Vector2(4, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4kw8"]
+radius = 46.010868
+
+[node name="Karakan" type="CharacterBody2D" unique_id=1812681765]
+scale = Vector2(2, 2)
+script = ExtResource("1_55trv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=55820447]
+sprite_frames = SubResource("SpriteFrames_g4kw8")
+animation = &"run"
+autoplay = "run"
+
+[node name="CollisionTerrain" type="CollisionShape2D" parent="." unique_id=1986520376]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_r54kj")
+
+[node name="AreaDamageRun" type="Area2D" parent="." unique_id=578799649]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionRun" type="CollisionShape2D" parent="AreaDamageRun" unique_id=1332327451]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_pdfq5")
+
+[node name="AreaDamageFly" type="Area2D" parent="." unique_id=1297306555]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionFly" type="CollisionShape2D" parent="AreaDamageFly" unique_id=557926918]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_mbm4p")
+
+[node name="AreaDetection" type="Area2D" parent="." unique_id=1717552197]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDetection" unique_id=142943958]
+shape = SubResource("CircleShape2D_g4kw8")
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1389031701]
+wait_time = 0.25
+one_shot = true
+
+[connection signal="body_entered" from="AreaDamageRun" to="." method="_on_area_damage_body_entered"]
+[connection signal="body_entered" from="AreaDamageRun" to="." method="_on_area_damage_run_body_entered"]
+[connection signal="body_entered" from="AreaDamageFly" to="." method="_on_area_damage_body_entered"]
+[connection signal="body_entered" from="AreaDamageFly" to="." method="_on_area_damage_fly_body_entered"]
+[connection signal="body_entered" from="AreaDetection" to="." method="_on_area_detection_body_entered"]
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
