@@ -1,26 +1,26 @@
 [gd_scene format=3 uid="uid://dvjsmhets0nce"]
 
-[ext_resource type="Script" uid="uid://b843pbby4los5" path="res://karakan.gd" id="1_55trv"]
-[ext_resource type="Texture2D" uid="uid://3isktrtujrhi" path="res://enemies/enemy spritesheet.png" id="2_n1w73"]
+[ext_resource type="Script" uid="uid://b843pbby4los5" path="res://scenes/karakan.gd" id="1_xntdm"]
+[ext_resource type="Texture2D" uid="uid://3isktrtujrhi" path="res://enemies/enemy spritesheet.png" id="2_1mah6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6jsv1"]
-atlas = ExtResource("2_n1w73")
+atlas = ExtResource("2_1mah6")
 region = Rect2(16, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ys77a"]
-atlas = ExtResource("2_n1w73")
+atlas = ExtResource("2_1mah6")
 region = Rect2(32, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ciemu"]
-atlas = ExtResource("2_n1w73")
+atlas = ExtResource("2_1mah6")
 region = Rect2(48, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_clucm"]
-atlas = ExtResource("2_n1w73")
+atlas = ExtResource("2_1mah6")
 region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2qw0"]
-atlas = ExtResource("2_n1w73")
+atlas = ExtResource("2_1mah6")
 region = Rect2(16, 16, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4kw8"]
@@ -70,7 +70,7 @@ radius = 46.010868
 
 [node name="Karakan" type="CharacterBody2D" unique_id=1812681765]
 scale = Vector2(2, 2)
-script = ExtResource("1_55trv")
+script = ExtResource("1_xntdm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=55820447]
 sprite_frames = SubResource("SpriteFrames_g4kw8")

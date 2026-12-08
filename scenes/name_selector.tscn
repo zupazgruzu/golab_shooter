@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://da02p6xx4rnrw"]
+
+[node name="NameSelector" type="CanvasLayer" unique_id=2011826213]
+
+[node name="Panel" type="Panel" parent="." unique_id=1018846460]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -177.0
+offset_right = 248.0
+offset_bottom = 177.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=43204693]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -31.0
+offset_right = 170.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+max_length = 5
+
+[node name="Label" type="Label" parent="." unique_id=306273070]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.0
+offset_top = 350.0
+offset_right = 74.0
+offset_bottom = 373.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "INPUT YOUR NAME"
+
+[node name="Button" type="Button" parent="." unique_id=203593940]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -410.0
+offset_right = 60.0
+offset_bottom = -350.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "PLAY"

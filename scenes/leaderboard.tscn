@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://bq4bvfra47e7v"]
+
+[node name="Leaderboard" type="CanvasLayer" unique_id=1455762464]
+
+[node name="Panel" type="Panel" parent="." unique_id=351911465]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -400.0
+offset_right = 300.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="." unique_id=228151738]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -124.0
+offset_top = 120.0
+offset_right = 124.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "Leaderboard"
+
+[node name="ScoreLabel1" type="Label" parent="." unique_id=11463730]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 200.0
+offset_right = 339.0
+offset_bottom = 242.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "{score}"
+
+[node name="ScoreLabel2" type="Label" parent="." unique_id=1590788320]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 300.0
+offset_right = 339.0
+offset_bottom = 342.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "{score}"
+
+[node name="ScoreLabel3" type="Label" parent="." unique_id=1788917957]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 400.0
+offset_right = 339.0
+offset_bottom = 442.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "{score}"
+
+[node name="ScoreLabel4" type="Label" parent="." unique_id=1831819922]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 500.0
+offset_right = 339.0
+offset_bottom = 542.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "{score}"
+
+[node name="ScoreLabel5" type="Label" parent="." unique_id=1285375474]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 92.0
+offset_top = 600.0
+offset_right = 339.0
+offset_bottom = 642.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "{score}"
+
+[node name="NameLabel1" type="Label" parent="." unique_id=250850006]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 200.0
+offset_right = 89.0
+offset_bottom = 242.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "1: {name}"
+
+[node name="NameLabel2" type="Label" parent="." unique_id=20754142]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 300.0
+offset_right = 89.0
+offset_bottom = 342.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "1: {name}"
+
+[node name="NameLabel3" type="Label" parent="." unique_id=463736974]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 400.0
+offset_right = 89.0
+offset_bottom = 442.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "1: {name}"
+
+[node name="NameLabel4" type="Label" parent="." unique_id=1246924875]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 500.0
+offset_right = 89.0
+offset_bottom = 542.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "1: {name}"
+
+[node name="NameLabel5" type="Label" parent="." unique_id=631366454]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 600.0
+offset_right = 89.0
+offset_bottom = 642.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "1: {name}"
+
+[node name="Button" type="Button" parent="." unique_id=1125237515]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -210.0
+offset_right = 100.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/icon_normal_color = Color(0.36078432, 0.40784314, 1, 1)
+theme_override_colors/icon_pressed_color = Color(0.46666667, 0.34117648, 1, 1)
+theme_override_colors/icon_hover_color = Color(0.4509804, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"

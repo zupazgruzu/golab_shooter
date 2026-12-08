@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://dije2tyqi07f8" path="res://scenes/game_over.tscn" id="6_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://dhgur2vfkqgyr" path="res://audio/auuaa.wav" id="7_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://dprv6qssmt2tq" path="res://audio/prrr.wav" id="8_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://d0s2qmqnwr4ve" path="res://scenes/main_menu.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bq4bvfra47e7v" path="res://scenes/leaderboard.tscn" id="12_trceg"]
+[ext_resource type="PackedScene" uid="uid://da02p6xx4rnrw" path="res://scenes/name_selector.tscn" id="13_a8y0u"]
 
 [node name="Main" type="Node" unique_id=2044926816]
 script = ExtResource("1_tefeu")
@@ -54,7 +57,17 @@ transform = Transform2D(1, 0, 0, 1, 0, 10)
 
 [node name="GameOver" parent="." unique_id=529884622 instance=ExtResource("6_ya4ey")]
 
+[node name="Leaderboard" parent="." unique_id=1455762464 instance=ExtResource("12_trceg")]
+process_mode = 2
+
+[node name="NameSelector" parent="." unique_id=2011826213 instance=ExtResource("13_a8y0u")]
+process_mode = 2
+
 [node name="Audio" type="Node" parent="." unique_id=932903174]
+
+[node name="MainMenu" parent="." unique_id=2007145060 instance=ExtResource("12_eb6dy")]
+process_mode = 2
+layer = 2
 
 [connection signal="hit_p" from="EnemySpawner" to="." method="_on_enemy_spawner_hit_p"]
 [connection signal="pick" from="EnemySpawner" to="." method="_on_enemy_spawner_pick"]

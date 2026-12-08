@@ -1,7 +1,7 @@
 extends Node
 
 const save_file_name: String = "user://leaderboard.json"
-const default_dictionary: Dictionary = {"player_name": "   ", "score": 0}
+const default_dictionary: Dictionary = {"player_name": ["---", "---", "---", "---", "---"], "score": [0, 0, 0, 0, 0]}
 
 func save_game(data: Dictionary) -> void:
 	var save_file: FileAccess = FileAccess.open(save_file_name, FileAccess.WRITE)
